@@ -38,6 +38,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
 <meta name="description" content="Shop Flavoura baked cashews (peri peri, mint) and baked makhana (peri peri, mint, cheesy herb). Handmade, baked not fried, zero cholesterol. Pan-India shipping available.">
 <meta name="keywords" content="baked cashews, peri peri cashews, mint cashews, flavoured makhana, baked makhana, cheesy herb makhana, healthy snacks, flavoura snacks">
 <link rel="canonical" href="https://myflavoura.in/snacks">
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -1022,6 +1023,14 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
     /* three nav buttons (Shop, Snacks, Blog) must fit on small phones */
     @media (max-width: 600px) { header { gap: 0.5rem; } .brand-logo img { max-width: 36vw; } nav { gap: 0.35rem; } .nav-link { font-size: 0.78rem; padding: 0.5rem 0.8rem; } }
     @media (max-width: 380px) { .brand-logo img { max-width: 32vw; } .nav-link { font-size: 0.74rem; padding: 0.48rem 0.62rem; } }
+
+/* ---------- NAV BAR: text menu like Fivian (replaces pill buttons) ---------- */
+header{flex-wrap:wrap;row-gap:.3rem}
+header .brand-logo a,header>a{display:block}
+header nav{display:flex;align-items:center;gap:1.7rem}
+header nav a,header nav a.nav-link{background:none!important;box-shadow:none!important;transform:none!important;border-radius:0!important;padding:.35rem 0!important;color:var(--charcoal);font-weight:700;font-size:.93rem;letter-spacing:.01em;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+header nav a:hover,header nav a.on{color:var(--crimson);border-color:var(--crimson)}
+@media(max-width:600px){header{padding-bottom:.3rem}header nav{order:3;width:100%;justify-content:space-around;gap:.5rem;border-top:1px solid var(--line);padding-top:.15rem}header nav a,header nav a.nav-link{font-size:.88rem!important}}
   </style>
 
   <!-- Complete Flavoura Business, Menu & FAQ Schema -->
@@ -1190,13 +1199,9 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
   <!-- HEADER -->
   <header>
     <a class="brand-logo" href="/" aria-label="Flavoura home">
-      <img src="https://lh3.googleusercontent.com/d/1BOQm9Xw0A_eFbhqlFRYokwxuVke2cYJ3" alt="Flavoura Logo">
+      <img src="https://lh3.googleusercontent.com/d/1BOQm9Xw0A_eFbhqlFRYokwxuVke2cYJ3=h132" alt="Flavoura Logo" height="44" decoding="async">
     </a>
-    <nav>
-      <a href="/#catalogue" class="nav-link">Shop</a>
-      <a href="/snacks" class="nav-link">Snacks</a>
-      <a href="/blog" class="nav-link">Blog</a>
-    </nav>
+    <nav aria-label="Main menu"><a href="/#catalogue">Premixes</a><a href="/snacks" class="on" aria-current="page">Snacks</a><a href="/#reviews">Reviews</a><a href="/blog">Blog</a></nav>
   </header>
 
   <!-- SNACKS INTRO -->
@@ -1220,7 +1225,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Peri Peri Baked Cashews -->
       <div class="product-card snack-card" data-snack="Peri Peri Baked Cashews">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/16wIt0J11hHrotCGwzUEMVMxGOMkC9cDB" alt="Peri Peri Baked Cashews by Flavoura" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/16wIt0J11hHrotCGwzUEMVMxGOMkC9cDB=w600" srcset="https://lh3.googleusercontent.com/d/16wIt0J11hHrotCGwzUEMVMxGOMkC9cDB=w300 300w, https://lh3.googleusercontent.com/d/16wIt0J11hHrotCGwzUEMVMxGOMkC9cDB=w450 450w, https://lh3.googleusercontent.com/d/16wIt0J11hHrotCGwzUEMVMxGOMkC9cDB=w600 600w, https://lh3.googleusercontent.com/d/16wIt0J11hHrotCGwzUEMVMxGOMkC9cDB=w800 800w, https://lh3.googleusercontent.com/d/16wIt0J11hHrotCGwzUEMVMxGOMkC9cDB=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Peri Peri Baked Cashews by Flavoura" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1250,7 +1255,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Mint Baked Cashews -->
       <div class="product-card snack-card" data-snack="Mint Baked Cashews">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1WpofJkYMReeHwuRz0MCGfo4wLl54RQ_i" alt="Mint Baked Cashews by Flavoura" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1WpofJkYMReeHwuRz0MCGfo4wLl54RQ_i=w600" srcset="https://lh3.googleusercontent.com/d/1WpofJkYMReeHwuRz0MCGfo4wLl54RQ_i=w300 300w, https://lh3.googleusercontent.com/d/1WpofJkYMReeHwuRz0MCGfo4wLl54RQ_i=w450 450w, https://lh3.googleusercontent.com/d/1WpofJkYMReeHwuRz0MCGfo4wLl54RQ_i=w600 600w, https://lh3.googleusercontent.com/d/1WpofJkYMReeHwuRz0MCGfo4wLl54RQ_i=w800 800w, https://lh3.googleusercontent.com/d/1WpofJkYMReeHwuRz0MCGfo4wLl54RQ_i=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Mint Baked Cashews by Flavoura" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1291,7 +1296,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Peri Peri Makhana -->
       <div class="product-card snack-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1Xx_wRaCQPwC4atWtM78wU3_eIwmqkqtJ" alt="Peri Peri Makhana by Flavoura" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1Xx_wRaCQPwC4atWtM78wU3_eIwmqkqtJ=w600" srcset="https://lh3.googleusercontent.com/d/1Xx_wRaCQPwC4atWtM78wU3_eIwmqkqtJ=w300 300w, https://lh3.googleusercontent.com/d/1Xx_wRaCQPwC4atWtM78wU3_eIwmqkqtJ=w450 450w, https://lh3.googleusercontent.com/d/1Xx_wRaCQPwC4atWtM78wU3_eIwmqkqtJ=w600 600w, https://lh3.googleusercontent.com/d/1Xx_wRaCQPwC4atWtM78wU3_eIwmqkqtJ=w800 800w, https://lh3.googleusercontent.com/d/1Xx_wRaCQPwC4atWtM78wU3_eIwmqkqtJ=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Peri Peri Makhana by Flavoura" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1313,7 +1318,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Mint Makhana -->
       <div class="product-card snack-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1-Bp9S8xpvU_6RDROChkUgNHCihqxV3ll" alt="Mint Makhana by Flavoura" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1-Bp9S8xpvU_6RDROChkUgNHCihqxV3ll=w600" srcset="https://lh3.googleusercontent.com/d/1-Bp9S8xpvU_6RDROChkUgNHCihqxV3ll=w300 300w, https://lh3.googleusercontent.com/d/1-Bp9S8xpvU_6RDROChkUgNHCihqxV3ll=w450 450w, https://lh3.googleusercontent.com/d/1-Bp9S8xpvU_6RDROChkUgNHCihqxV3ll=w600 600w, https://lh3.googleusercontent.com/d/1-Bp9S8xpvU_6RDROChkUgNHCihqxV3ll=w800 800w, https://lh3.googleusercontent.com/d/1-Bp9S8xpvU_6RDROChkUgNHCihqxV3ll=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Mint Makhana by Flavoura" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1335,7 +1340,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Cheesy Herb Makhana -->
       <div class="product-card snack-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1HJYGxTF-Gq23VNoIqS2u2QaiVr_nF0gD" alt="Cheesy Herb Makhana by Flavoura" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1HJYGxTF-Gq23VNoIqS2u2QaiVr_nF0gD=w600" srcset="https://lh3.googleusercontent.com/d/1HJYGxTF-Gq23VNoIqS2u2QaiVr_nF0gD=w300 300w, https://lh3.googleusercontent.com/d/1HJYGxTF-Gq23VNoIqS2u2QaiVr_nF0gD=w450 450w, https://lh3.googleusercontent.com/d/1HJYGxTF-Gq23VNoIqS2u2QaiVr_nF0gD=w600 600w, https://lh3.googleusercontent.com/d/1HJYGxTF-Gq23VNoIqS2u2QaiVr_nF0gD=w800 800w, https://lh3.googleusercontent.com/d/1HJYGxTF-Gq23VNoIqS2u2QaiVr_nF0gD=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Cheesy Herb Makhana by Flavoura" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1483,6 +1488,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
         <ul>
           <li>Name, delivery address, and phone number</li>
           <li>Order items and transaction notes</li>
+          <li>Anonymous website usage statistics (Google Analytics, Vercel Analytics and Meta Pixel) that help us improve the site and our ads</li>
         </ul>
         <p>We do not sell, trade, or share your personal information with third parties.</p>
       </div>
@@ -1565,7 +1571,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
         if (e.key === 'Escape' && modal.classList.contains('active')) closePopup();
       });
 
-      setTimeout(openPopup, 5000);
+      setTimeout(openPopup, 15000);   // Instagram popup appears after 15 seconds
     })();
   </script>
 

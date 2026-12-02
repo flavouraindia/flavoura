@@ -35,9 +35,10 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Flavoura | Instant Cooking Premixes</title>
-<meta name="description" content="Shop Flavoura instant cooking premixes. Zero-prep, 100% vegetarian gravy and marinade bases for restaurant-quality dishes in 10 minutes. Pan-India shipping available.">
+<meta name="description" content="Shop Flavoura instant cooking premixes. Zero-prep, 100% vegetarian gravy and marinade bases for restaurant-quality dishes in 15 minutes. Pan-India shipping available.">
 <meta name="keywords" content="flavoura premix, instant gravy mix, zero prep cooking, indian spice blends, chicken angaara premix, tandoori masala pack">
 <link rel="canonical" href="https://myflavoura.in/">
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -994,6 +995,42 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
     /* three nav buttons (Shop, Snacks, Blog) must fit on small phones */
     @media (max-width: 600px) { header { gap: 0.5rem; } .brand-logo img { max-width: 36vw; } nav { gap: 0.35rem; } .nav-link { font-size: 0.78rem; padding: 0.5rem 0.8rem; } }
     @media (max-width: 380px) { .brand-logo img { max-width: 32vw; } .nav-link { font-size: 0.74rem; padding: 0.48rem 0.62rem; } }
+
+/* ---------- NAV BAR: text menu like Fivian (replaces pill buttons) ---------- */
+header{flex-wrap:wrap;row-gap:.3rem}
+header .brand-logo a,header>a{display:block}
+header nav{display:flex;align-items:center;gap:1.7rem}
+header nav a,header nav a.nav-link{background:none!important;box-shadow:none!important;transform:none!important;border-radius:0!important;padding:.35rem 0!important;color:var(--charcoal);font-weight:700;font-size:.93rem;letter-spacing:.01em;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+header nav a:hover,header nav a.on{color:var(--crimson);border-color:var(--crimson)}
+@media(max-width:600px){header{padding-bottom:.3rem}header nav{order:3;width:100%;justify-content:space-around;gap:.5rem;border-top:1px solid var(--line);padding-top:.15rem}header nav a,header nav a.nav-link{font-size:.88rem!important}}
+
+/* ---------- CUSTOMER REVIEWS (Fivian-style slideshow) ---------- */
+.reviews-section{max-width:860px;margin:0 auto;padding:3.4rem var(--pad-x) 1rem}
+.rv{position:relative;max-width:640px;margin:0 auto}
+.rv-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rv-t::-webkit-scrollbar{display:none}
+.rv-c{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:6px;display:flex}
+.rv-in{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 6px 18px rgba(120,70,20,.07)}
+.rv-s{color:#F4B400;font-size:1.25rem;letter-spacing:3px;margin-bottom:12px}
+.rv-c blockquote{margin:0 0 10px;max-width:560px;font-family:var(--font-display);font-style:italic;color:#4A403B;font-size:1rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rv-c.open blockquote{display:block;-webkit-line-clamp:unset}
+.rv-more{background:none;border:0;color:var(--crimson);font:700 .82rem var(--font-heading);cursor:pointer;margin-bottom:10px;padding:4px 8px}
+.rv-c figcaption b{display:block;color:var(--charcoal);font-size:.95rem}
+.rv-c figcaption span{font-size:.8rem;color:var(--muted)}
+.rv-d{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.rv-d button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.rv-d button.on{background:var(--crimson);width:20px;border-radius:4px}
+.rv-g{text-align:center}
+.rv-btn{display:inline-flex;align-items:center;min-height:44px;padding:.6rem 1.4rem;border:1.5px solid var(--crimson);border-radius:999px;color:var(--crimson);font-size:.9rem;font-weight:700;transition:background-color .2s,color .2s}
+.rv-btn:hover{background:var(--crimson);color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- OFFERS: one slim info line, not button-like cards ---------- */
+.offer-strip{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem 1.4rem;max-width:720px;margin:1rem auto 0;padding:.65rem .5rem;border-top:1px dashed #EBCB8B;border-bottom:1px dashed #EBCB8B;text-align:center}
+.offer-item,.offer-item.offer-gift{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0;font-size:.9rem;font-weight:500;color:var(--muted);line-height:1.45}
+.offer-item strong{display:inline!important;font-size:inherit!important;font-weight:800;color:var(--crimson)}
+.offer-item+.offer-item::before{content:"•";color:#E3B866;margin-right:1.4rem}
+@media(max-width:600px){.offer-strip{flex-direction:column;gap:.2rem}.offer-item+.offer-item::before{display:none}.offer-item{font-size:.84rem!important}}
   </style>
 
   <!-- Complete Flavoura Business, Menu & FAQ Schema -->
@@ -1154,20 +1191,15 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
 
   <!-- HEADER -->
   <header>
-    <div class="brand-logo">
-      <img src="https://lh3.googleusercontent.com/d/1BOQm9Xw0A_eFbhqlFRYokwxuVke2cYJ3" alt="Flavoura Logo">
-    </div>
-    <nav>
-      <a href="#catalogue" class="nav-link">Shop</a>
-      <a href="/snacks" class="nav-link">Snacks</a>
-      <a href="/blog" class="nav-link">Blog</a>
-    </nav>
+    <div class="brand-logo"><a href="/" aria-label="Flavoura home"><img src="https://lh3.googleusercontent.com/d/1BOQm9Xw0A_eFbhqlFRYokwxuVke2cYJ3=h132" alt="Flavoura Logo" height="44" decoding="async"></a></div>
+    <nav aria-label="Main menu"><a href="#catalogue" class="on" aria-current="page">Premixes</a><a href="/snacks">Snacks</a><a href="#reviews">Reviews</a><a href="/blog">Blog</a></nav>
   </header>
 
   <!-- HERO SECTION -->
   <section class="hero-container">
     <div class="hero-banner-wrap">
-      <img src="https://lh3.googleusercontent.com/d/1TNHCex2SNq5V95PPURlBXIl_xxZZWWW-" alt="Flavoura - Delicious Meals in Minutes">
+      <img src="https://lh3.googleusercontent.com/d/1TNHCex2SNq5V95PPURlBXIl_xxZZWWW-=w1280" srcset="https://lh3.googleusercontent.com/d/1TNHCex2SNq5V95PPURlBXIl_xxZZWWW-=w640 640w, https://lh3.googleusercontent.com/d/1TNHCex2SNq5V95PPURlBXIl_xxZZWWW-=w960 960w, https://lh3.googleusercontent.com/d/1TNHCex2SNq5V95PPURlBXIl_xxZZWWW-=w1280 1280w, https://lh3.googleusercontent.com/d/1TNHCex2SNq5V95PPURlBXIl_xxZZWWW-=w1600 1600w, https://lh3.googleusercontent.com/d/1TNHCex2SNq5V95PPURlBXIl_xxZZWWW-=w2000 2000w" sizes="100vw" alt="Flavoura - Delicious Meals in Minutes" fetchpriority="high" decoding="async">
+      <h1 class="sr-only">Flavoura Instant Cooking Premixes: restaurant-style gravies and marinades in 15 minutes</h1>
     </div>
   </section>
 
@@ -1214,7 +1246,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Achaari -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1aji77tplyuewCGq5Utjl1_o500Up-AcC" alt="Achaari Instant Premix">
+          <img src="https://lh3.googleusercontent.com/d/1aji77tplyuewCGq5Utjl1_o500Up-AcC=w600" srcset="https://lh3.googleusercontent.com/d/1aji77tplyuewCGq5Utjl1_o500Up-AcC=w300 300w, https://lh3.googleusercontent.com/d/1aji77tplyuewCGq5Utjl1_o500Up-AcC=w450 450w, https://lh3.googleusercontent.com/d/1aji77tplyuewCGq5Utjl1_o500Up-AcC=w600 600w, https://lh3.googleusercontent.com/d/1aji77tplyuewCGq5Utjl1_o500Up-AcC=w800 800w, https://lh3.googleusercontent.com/d/1aji77tplyuewCGq5Utjl1_o500Up-AcC=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Achaari Instant Premix" fetchpriority="high" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1243,7 +1275,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Haryali -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1rmVdIN9BQxlbXgLN6IM0OX1A5E46PK6q" alt="Haryali Instant Premix">
+          <img src="https://lh3.googleusercontent.com/d/1rmVdIN9BQxlbXgLN6IM0OX1A5E46PK6q=w600" srcset="https://lh3.googleusercontent.com/d/1rmVdIN9BQxlbXgLN6IM0OX1A5E46PK6q=w300 300w, https://lh3.googleusercontent.com/d/1rmVdIN9BQxlbXgLN6IM0OX1A5E46PK6q=w450 450w, https://lh3.googleusercontent.com/d/1rmVdIN9BQxlbXgLN6IM0OX1A5E46PK6q=w600 600w, https://lh3.googleusercontent.com/d/1rmVdIN9BQxlbXgLN6IM0OX1A5E46PK6q=w800 800w, https://lh3.googleusercontent.com/d/1rmVdIN9BQxlbXgLN6IM0OX1A5E46PK6q=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Haryali Instant Premix" fetchpriority="high" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1272,7 +1304,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Angaara -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/15Y9dkWPW9dJcm2KsXGib4fZtB5gP5LRV" alt="Angaara Instant Premix">
+          <img src="https://lh3.googleusercontent.com/d/15Y9dkWPW9dJcm2KsXGib4fZtB5gP5LRV=w600" srcset="https://lh3.googleusercontent.com/d/15Y9dkWPW9dJcm2KsXGib4fZtB5gP5LRV=w300 300w, https://lh3.googleusercontent.com/d/15Y9dkWPW9dJcm2KsXGib4fZtB5gP5LRV=w450 450w, https://lh3.googleusercontent.com/d/15Y9dkWPW9dJcm2KsXGib4fZtB5gP5LRV=w600 600w, https://lh3.googleusercontent.com/d/15Y9dkWPW9dJcm2KsXGib4fZtB5gP5LRV=w800 800w, https://lh3.googleusercontent.com/d/15Y9dkWPW9dJcm2KsXGib4fZtB5gP5LRV=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Angaara Instant Premix" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1301,7 +1333,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Fish Fry -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1b9cMhLQoNv9bkncIHA3JQF4mGJ4MLRpD" alt="Fish Fry Instant Premix">
+          <img src="https://lh3.googleusercontent.com/d/1b9cMhLQoNv9bkncIHA3JQF4mGJ4MLRpD=w600" srcset="https://lh3.googleusercontent.com/d/1b9cMhLQoNv9bkncIHA3JQF4mGJ4MLRpD=w300 300w, https://lh3.googleusercontent.com/d/1b9cMhLQoNv9bkncIHA3JQF4mGJ4MLRpD=w450 450w, https://lh3.googleusercontent.com/d/1b9cMhLQoNv9bkncIHA3JQF4mGJ4MLRpD=w600 600w, https://lh3.googleusercontent.com/d/1b9cMhLQoNv9bkncIHA3JQF4mGJ4MLRpD=w800 800w, https://lh3.googleusercontent.com/d/1b9cMhLQoNv9bkncIHA3JQF4mGJ4MLRpD=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Fish Fry Instant Premix" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1330,7 +1362,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Tandoori -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1SDIxz_5Td3mHqZLl5Pi-LBLUPtnjJ1wW" alt="Tandoori Instant Premix">
+          <img src="https://lh3.googleusercontent.com/d/1SDIxz_5Td3mHqZLl5Pi-LBLUPtnjJ1wW=w600" srcset="https://lh3.googleusercontent.com/d/1SDIxz_5Td3mHqZLl5Pi-LBLUPtnjJ1wW=w300 300w, https://lh3.googleusercontent.com/d/1SDIxz_5Td3mHqZLl5Pi-LBLUPtnjJ1wW=w450 450w, https://lh3.googleusercontent.com/d/1SDIxz_5Td3mHqZLl5Pi-LBLUPtnjJ1wW=w600 600w, https://lh3.googleusercontent.com/d/1SDIxz_5Td3mHqZLl5Pi-LBLUPtnjJ1wW=w800 800w, https://lh3.googleusercontent.com/d/1SDIxz_5Td3mHqZLl5Pi-LBLUPtnjJ1wW=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Tandoori Instant Premix" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1359,7 +1391,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- White Gravy -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1ZnNnrIqWTiJEBpkotLc4nMMLosV-teOf" alt="White Gravy Instant Premix">
+          <img src="https://lh3.googleusercontent.com/d/1ZnNnrIqWTiJEBpkotLc4nMMLosV-teOf=w600" srcset="https://lh3.googleusercontent.com/d/1ZnNnrIqWTiJEBpkotLc4nMMLosV-teOf=w300 300w, https://lh3.googleusercontent.com/d/1ZnNnrIqWTiJEBpkotLc4nMMLosV-teOf=w450 450w, https://lh3.googleusercontent.com/d/1ZnNnrIqWTiJEBpkotLc4nMMLosV-teOf=w600 600w, https://lh3.googleusercontent.com/d/1ZnNnrIqWTiJEBpkotLc4nMMLosV-teOf=w800 800w, https://lh3.googleusercontent.com/d/1ZnNnrIqWTiJEBpkotLc4nMMLosV-teOf=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="White Gravy Instant Premix" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1389,7 +1421,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Red Gravy -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1RNYkqEYmSXWtiaEQcJKiOdq6MwFpMqle" alt="Red Gravy Instant Premix">
+          <img src="https://lh3.googleusercontent.com/d/1RNYkqEYmSXWtiaEQcJKiOdq6MwFpMqle=w600" srcset="https://lh3.googleusercontent.com/d/1RNYkqEYmSXWtiaEQcJKiOdq6MwFpMqle=w300 300w, https://lh3.googleusercontent.com/d/1RNYkqEYmSXWtiaEQcJKiOdq6MwFpMqle=w450 450w, https://lh3.googleusercontent.com/d/1RNYkqEYmSXWtiaEQcJKiOdq6MwFpMqle=w600 600w, https://lh3.googleusercontent.com/d/1RNYkqEYmSXWtiaEQcJKiOdq6MwFpMqle=w800 800w, https://lh3.googleusercontent.com/d/1RNYkqEYmSXWtiaEQcJKiOdq6MwFpMqle=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Red Gravy Instant Premix" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1419,7 +1451,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Golden Gravy -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1AtIqdvmWTJBsqtHeWW-3201oYfc_F89g" alt="Golden Gravy Instant Premix">
+          <img src="https://lh3.googleusercontent.com/d/1AtIqdvmWTJBsqtHeWW-3201oYfc_F89g=w600" srcset="https://lh3.googleusercontent.com/d/1AtIqdvmWTJBsqtHeWW-3201oYfc_F89g=w300 300w, https://lh3.googleusercontent.com/d/1AtIqdvmWTJBsqtHeWW-3201oYfc_F89g=w450 450w, https://lh3.googleusercontent.com/d/1AtIqdvmWTJBsqtHeWW-3201oYfc_F89g=w600 600w, https://lh3.googleusercontent.com/d/1AtIqdvmWTJBsqtHeWW-3201oYfc_F89g=w800 800w, https://lh3.googleusercontent.com/d/1AtIqdvmWTJBsqtHeWW-3201oYfc_F89g=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Golden Gravy Instant Premix" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1453,7 +1485,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Achaari Premix (Trial) -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1XnP1PDSjhn8NWIfH7UsG5MBLUxJ0i-r6" alt="Achaari Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1XnP1PDSjhn8NWIfH7UsG5MBLUxJ0i-r6=w600" srcset="https://lh3.googleusercontent.com/d/1XnP1PDSjhn8NWIfH7UsG5MBLUxJ0i-r6=w300 300w, https://lh3.googleusercontent.com/d/1XnP1PDSjhn8NWIfH7UsG5MBLUxJ0i-r6=w450 450w, https://lh3.googleusercontent.com/d/1XnP1PDSjhn8NWIfH7UsG5MBLUxJ0i-r6=w600 600w, https://lh3.googleusercontent.com/d/1XnP1PDSjhn8NWIfH7UsG5MBLUxJ0i-r6=w800 800w, https://lh3.googleusercontent.com/d/1XnP1PDSjhn8NWIfH7UsG5MBLUxJ0i-r6=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Achaari Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1482,7 +1514,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Haryali Premix (Trial) -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1z_nAula-M1-0OzdTpYOxPtDytugeox-J" alt="Haryali Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1z_nAula-M1-0OzdTpYOxPtDytugeox-J=w600" srcset="https://lh3.googleusercontent.com/d/1z_nAula-M1-0OzdTpYOxPtDytugeox-J=w300 300w, https://lh3.googleusercontent.com/d/1z_nAula-M1-0OzdTpYOxPtDytugeox-J=w450 450w, https://lh3.googleusercontent.com/d/1z_nAula-M1-0OzdTpYOxPtDytugeox-J=w600 600w, https://lh3.googleusercontent.com/d/1z_nAula-M1-0OzdTpYOxPtDytugeox-J=w800 800w, https://lh3.googleusercontent.com/d/1z_nAula-M1-0OzdTpYOxPtDytugeox-J=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Haryali Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1511,7 +1543,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Angaara Premix (Trial) -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1uN57GfL0oIJ8WzPuW7QLFbsilsa_u112" alt="Angaara Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1uN57GfL0oIJ8WzPuW7QLFbsilsa_u112=w600" srcset="https://lh3.googleusercontent.com/d/1uN57GfL0oIJ8WzPuW7QLFbsilsa_u112=w300 300w, https://lh3.googleusercontent.com/d/1uN57GfL0oIJ8WzPuW7QLFbsilsa_u112=w450 450w, https://lh3.googleusercontent.com/d/1uN57GfL0oIJ8WzPuW7QLFbsilsa_u112=w600 600w, https://lh3.googleusercontent.com/d/1uN57GfL0oIJ8WzPuW7QLFbsilsa_u112=w800 800w, https://lh3.googleusercontent.com/d/1uN57GfL0oIJ8WzPuW7QLFbsilsa_u112=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Angaara Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1540,7 +1572,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Fish Fry Premix (Trial) -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1NDX7Q64MbYtnmM0TNhTLrpLrkAL1Kw-3" alt="Fish Fry Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1NDX7Q64MbYtnmM0TNhTLrpLrkAL1Kw-3=w600" srcset="https://lh3.googleusercontent.com/d/1NDX7Q64MbYtnmM0TNhTLrpLrkAL1Kw-3=w300 300w, https://lh3.googleusercontent.com/d/1NDX7Q64MbYtnmM0TNhTLrpLrkAL1Kw-3=w450 450w, https://lh3.googleusercontent.com/d/1NDX7Q64MbYtnmM0TNhTLrpLrkAL1Kw-3=w600 600w, https://lh3.googleusercontent.com/d/1NDX7Q64MbYtnmM0TNhTLrpLrkAL1Kw-3=w800 800w, https://lh3.googleusercontent.com/d/1NDX7Q64MbYtnmM0TNhTLrpLrkAL1Kw-3=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Fish Fry Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1569,7 +1601,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Tandoori Premix (Trial) -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1xvRFlz4agcpOL2KLNMjM_xwoIV3ghPXS" alt="Tandoori Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1xvRFlz4agcpOL2KLNMjM_xwoIV3ghPXS=w600" srcset="https://lh3.googleusercontent.com/d/1xvRFlz4agcpOL2KLNMjM_xwoIV3ghPXS=w300 300w, https://lh3.googleusercontent.com/d/1xvRFlz4agcpOL2KLNMjM_xwoIV3ghPXS=w450 450w, https://lh3.googleusercontent.com/d/1xvRFlz4agcpOL2KLNMjM_xwoIV3ghPXS=w600 600w, https://lh3.googleusercontent.com/d/1xvRFlz4agcpOL2KLNMjM_xwoIV3ghPXS=w800 800w, https://lh3.googleusercontent.com/d/1xvRFlz4agcpOL2KLNMjM_xwoIV3ghPXS=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Tandoori Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1598,7 +1630,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- White Gravy (Trial) -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1EmqvN8KOpYAnLO-CNXUz4UGwof_xTjKt" alt="White Gravy Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1EmqvN8KOpYAnLO-CNXUz4UGwof_xTjKt=w600" srcset="https://lh3.googleusercontent.com/d/1EmqvN8KOpYAnLO-CNXUz4UGwof_xTjKt=w300 300w, https://lh3.googleusercontent.com/d/1EmqvN8KOpYAnLO-CNXUz4UGwof_xTjKt=w450 450w, https://lh3.googleusercontent.com/d/1EmqvN8KOpYAnLO-CNXUz4UGwof_xTjKt=w600 600w, https://lh3.googleusercontent.com/d/1EmqvN8KOpYAnLO-CNXUz4UGwof_xTjKt=w800 800w, https://lh3.googleusercontent.com/d/1EmqvN8KOpYAnLO-CNXUz4UGwof_xTjKt=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="White Gravy Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1628,7 +1660,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Red Gravy (Trial) -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1eg1GfaP2VenrrKRMv7tclX1gM39yCY7L" alt="Red Gravy Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1eg1GfaP2VenrrKRMv7tclX1gM39yCY7L=w600" srcset="https://lh3.googleusercontent.com/d/1eg1GfaP2VenrrKRMv7tclX1gM39yCY7L=w300 300w, https://lh3.googleusercontent.com/d/1eg1GfaP2VenrrKRMv7tclX1gM39yCY7L=w450 450w, https://lh3.googleusercontent.com/d/1eg1GfaP2VenrrKRMv7tclX1gM39yCY7L=w600 600w, https://lh3.googleusercontent.com/d/1eg1GfaP2VenrrKRMv7tclX1gM39yCY7L=w800 800w, https://lh3.googleusercontent.com/d/1eg1GfaP2VenrrKRMv7tclX1gM39yCY7L=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Red Gravy Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1658,7 +1690,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       <!-- Golden Gravy (Trial) -->
       <div class="product-card">
         <div class="product-img">
-          <img src="https://lh3.googleusercontent.com/d/1FFbFWzCPQGCE1zmJzk8P6hbDaM_-fQK0" alt="Golden Gravy Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
+          <img src="https://lh3.googleusercontent.com/d/1FFbFWzCPQGCE1zmJzk8P6hbDaM_-fQK0=w600" srcset="https://lh3.googleusercontent.com/d/1FFbFWzCPQGCE1zmJzk8P6hbDaM_-fQK0=w300 300w, https://lh3.googleusercontent.com/d/1FFbFWzCPQGCE1zmJzk8P6hbDaM_-fQK0=w450 450w, https://lh3.googleusercontent.com/d/1FFbFWzCPQGCE1zmJzk8P6hbDaM_-fQK0=w600 600w, https://lh3.googleusercontent.com/d/1FFbFWzCPQGCE1zmJzk8P6hbDaM_-fQK0=w800 800w, https://lh3.googleusercontent.com/d/1FFbFWzCPQGCE1zmJzk8P6hbDaM_-fQK0=w1000 1000w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 380px" alt="Golden Gravy Instant Premix Trial Pack" width="900" height="650" loading="lazy" decoding="async">
         </div>
         <div class="product-details">
           <div>
@@ -1722,6 +1754,27 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
       </div>
     </div>
   </section>
+
+
+  <!-- CUSTOMER REVIEWS (slideshow, same style as Fivian). Add a review: copy one <figure class="rv-c"> block. -->
+  <section class="reviews-section" id="reviews">
+    <div class="section-header">
+      <h2>Customer Reviews</h2>
+      <p>Real messages from our customers on WhatsApp.</p>
+    </div>
+    <div class="rv"><div class="rv-t" id="rvT" tabindex="0" aria-label="Customer reviews, swipe to see more"><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>I had returned from my hometown and my husband asked me to cook chicken as he hadn't had it in a while. I wasn't feeling well, but then I thought of your Achari premix masala. It's super easy to cook with – no chopping of onion or garlic! It came out super yummilicious 😋. Thanks for making our kitchen journey hassle free</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Achaari Premix</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>On 17th April, my Delhi-Kolkata train ticket remained unconfirmed, so I returned home feeling upset and exhausted. I ordered chicken online, prepared a mouthwatering chicken angara, and its delicious taste instantly cheered me up—truly awesome! Thank you</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Angaara Premix</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>This review is for Arshia ji's ready-made masala premixes. I have used her Achari masala and ordered the Angara one for my mother 🌸. They are flavourful and easy to use, not very spicy, as per my taste. Great for working women, students and whoever has time crunch 🙂 Highly recommended 👌</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Achaari & Angaara</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Don't feel like cooking as I was not well. Was thinking to order something from Zomato. Just then your achaari premix came in my thought and tried it for the very first time. It turned out so mouth watering. My son complemented me a lot. Cooking never felt so easy. Now I don't feel like ordering food from outside if your premix are on my side. Really grateful to you. It is super easy for the kids who are residing in hostel and want homemade food. It will make one feel that he is not away from home with your home made premix. Want to give a try to your other premixes too. Thankyou so much</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Achaari Premix</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Used your haryali premix. It's awesome dear.. marinated chicken with curd and premix..no need to add onion garlic or ginger. It's super easy and the chicken turned out delicious</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Haryali Premix</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Alhamdulillah the chicken was on point. This masala premix is such a saviour when we need homemade tasty food but on a tight schedule. Will definately be suggesting this to friends and family.</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Your Achari premix is awesome.. I marinated chicken with tomato puree... turned out mouthwatering. Highly recommended. Want to suggest making the premix in larger bottles 😍</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Achaari Premix</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Aachari premix se chicken banaya mere ghar me sabhi ko bahut pasand aaya bilkul Naya taste tha banana bhi aasaan hai isliye maine apne bete ko jo bahar job krta hai use bhi chakin angara mix diya Thank-you</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Achaari & Angaara</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Assalam Alaikum Cooked achari chicken today, it was delicious and different from our routine taste Will try next premix soon</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Achaari Premix</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Aapi humko achari, tandoori, angara bheji..kuch nehi daalna hota..bas marinate karo masala se aur bana lo. Koi pyaz lahsun ka zarurat nehi</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Achaari, Tandoori & Angaara</span></figcaption></div></figure><figure class="rv-c"><div class="rv-in"><div class="rv-s" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Kal banaye the Chicken Angaara. Taste bahut accha tha.</blockquote><button type="button" class="rv-more" hidden>Read more</button><figcaption><b>Flavoura customer</b><span>via WhatsApp · Angaara Premix</span></figcaption></div></figure></div><div class="rv-d" id="rvD"></div></div>
+    <div class="rv-g"><a class="rv-btn" href="https://wa.me/919088055818?text=Hi%20Flavoura!%20Here%20is%20my%20review%3A%20" target="_blank" rel="noopener">Tried Flavoura? Send us your review</a></div>
+  </section>
+  <script>(function(){var t=document.getElementById('rvT'),d=document.getElementById('rvD');if(!t)return;var c=[].slice.call(t.children),i=0,p=0;
+  c.forEach(function(x){var q=x.querySelector('blockquote'),b=x.querySelector('.rv-more');if(q.scrollHeight>q.clientHeight+4){b.hidden=false;b.onclick=function(){var o=x.classList.toggle('open');b.textContent=o?'Show less':'Read more';p=1}}});
+  c.forEach(function(x,n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Review '+(n+1));b.onclick=function(){go(n);p=1};d.appendChild(b)});
+  function dots(){[].forEach.call(d.children,function(b,n){b.classList.toggle('on',n==i)})}
+  function go(n){i=(n+c.length)%c.length;t.scrollTo({left:i*t.clientWidth});dots()}
+  t.addEventListener('scroll',function(){var n=Math.round(t.scrollLeft/t.clientWidth);if(n!=i){i=n;dots()}},{passive:true});
+  ['touchstart','mouseenter','focusin'].forEach(function(e){t.addEventListener(e,function(){p=1})});
+  ['mouseleave','focusout'].forEach(function(e){t.addEventListener(e,function(){if(!t.querySelector('.rv-c.open'))p=0})});
+  t.addEventListener('touchend',function(){setTimeout(function(){if(!t.querySelector('.rv-c.open'))p=0},4000)});
+  dots();if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(!p&&!document.hidden)go(i+1)},6000)})();</script>
 
   <!-- FAQ ACCORDION SECTION -->
   <section class="faq-section">
@@ -1962,6 +2015,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
         <ul>
           <li>Name, delivery address, and phone number</li>
           <li>Order items and transaction notes</li>
+          <li>Anonymous website usage statistics (Google Analytics, Vercel Analytics and Meta Pixel) that help us improve the site and our ads</li>
         </ul>
         <p>We do not sell, trade, or share your personal information with third parties.</p>
       </div>
@@ -2010,8 +2064,8 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
     (function renderOffers() {
       document.querySelectorAll('.js-trial-single').forEach(el => { el.textContent = '₹' + TRIAL_PRICE; });
       document.getElementById('offerStrip').innerHTML =
-        `<div class="offer-item offer-gift"><strong>🎁 Free Surprise Pack</strong><span>Buy ${FREE_EVERY} full-size bottles, get 1 mystery trial pack free. Every ${FREE_EVERY} bottles!</span></div>` +
-        `<div class="offer-item"><strong>🎉 ₹${TRIAL_BULK_PRICE} each on ${TRIAL_BULK_MIN}+ trial packs</strong><span>Trial packs are ₹${TRIAL_PRICE} each. Buy ${TRIAL_BULK_MIN} or more and every one drops to ₹${TRIAL_BULK_PRICE}.</span></div>`;
+        `<div class="offer-item offer-gift">🎁 <strong>Free mystery trial pack</strong> with every ${FREE_EVERY} bottles</div>` +
+        `<div class="offer-item">🎉 Trial packs <strong>₹${TRIAL_BULK_PRICE} each</strong> when you buy ${TRIAL_BULK_MIN}+ (usually ₹${TRIAL_PRICE})</div>`;
     })();
 
     // Open straight on trial packs for links like myflavoura.in/#trial-packs or /?packs=trial
@@ -2076,7 +2130,7 @@ src="https://www.facebook.com/tr?id=1835401487552357&ev=PageView&noscript=1"
         if (e.key === 'Escape' && modal.classList.contains('active')) closePopup();
       });
 
-      setTimeout(openPopup, 5000);
+      setTimeout(openPopup, 15000);   // Instagram popup appears after 15 seconds
     })();
   </script>
 

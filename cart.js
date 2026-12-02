@@ -300,21 +300,24 @@ async function submitOrder(e) {
     orderLabel = `ORDER REQUEST (INCLUDES ${extra})`;
   }
 
-  // 2. SEND ORDER TO DISCORD VIA OUR SERVER (/api/order keeps the webhook secret)
+  // 2. SEND ORDER TO DISCORD VIA OUR SERVER (/api/order keeps the webhook secret).
+  //    keepalive = the alert still goes through even if the customer leaves the page.
+  //    Not awaited, so WhatsApp opens straight from the tap (iPhones block it otherwise).
   try {
-    await fetch('/api/order', {
+    fetch('/api/order', {
       method: 'POST',
+      keepalive: true,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name, phone: rawPhone, address, itemsSummary, orderLabel,
         totalQty, free: t.free, total: t.total
       })
-    });
+    }).catch(err => console.error("Order notification error:", err));
   } catch (err) {
     console.error("Order notification error:", err);
   }
 
-  // 3. WHATSAPP REDIRECT FOR CUSTOMER
+  // 3. WHATSAPP FOR CUSTOMER
   const message = `*NEW FLAVOURA ${orderLabel}*\n\n` +
                   `*Customer Name:* ${name}\n` +
                   `*Phone:* ${fullPhone}\n` +
@@ -324,15 +327,85 @@ async function submitOrder(e) {
                   `Please call me back to confirm order & total delivery charge.`;
 
   const whatsappUrl = `https://wa.me/919088055818?text=${encodeURIComponent(message)}`;
-  window.open(whatsappUrl, '_blank');
 
-  closeModalDirect('checkoutModal');
-  clearCartAfterOrder();     // order sent: start the next visit with an empty cart
+  // The cart is NOT emptied here. It is only cleared when the customer confirms
+  // they pressed Send in WhatsApp, so a blocked window never loses an order.
+  showOrderSentPanel(whatsappUrl);
+  try { sessionStorage.setItem(PENDING_KEY, whatsappUrl); } catch (e) {}
+  const win = window.open(whatsappUrl, '_blank');
+  if (!win) window.location.href = whatsappUrl;   // pop-up blocked: open WhatsApp in this tab
+}
+
+// ---------- "ORDER READY IN WHATSAPP" PANEL (inside the checkout box) ----------
+const PENDING_KEY = 'flavouraOrderPending';
+function orderPanelStyles() {
+  if (document.getElementById('orderSentCss')) return;
+  const st = document.createElement('style');
+  st.id = 'orderSentCss';
+  st.textContent = '#orderSent{text-align:center;padding:.4rem 0}#orderSent .os-ic{font-size:2.4rem;line-height:1}' +
+    '#orderSent h4{font-size:1.15rem;margin:.5rem 0 .35rem;color:var(--charcoal,#1E1A18)}' +
+    '#orderSent p{font-size:.9rem;color:var(--muted,#6B605A);line-height:1.55;margin:0 0 1rem}' +
+    '#orderSent .os-b{display:flex;flex-direction:column;gap:.55rem}' +
+    '#orderSent .os-b a,#orderSent .os-b button{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font:700 .95rem inherit;font-family:inherit;cursor:pointer;text-decoration:none}' +
+    '#orderSent .os-wa{background:linear-gradient(135deg,#1CBB5A,#0F8640);color:#fff;border:0}' +
+    '#orderSent .os-done{background:#fff;color:#C0262D;border:1.5px solid #C0262D}' +
+    '#orderSent .os-edit{background:none;border:0;color:var(--muted,#6B605A);font-weight:600!important;min-height:36px!important;text-decoration:underline!important}';
+  document.head.appendChild(st);
+}
+function showOrderSentPanel(url) {
+  const card = document.querySelector('#checkoutModal .modal-card');
+  if (!card) return;
+  orderPanelStyles();
+  let panel = document.getElementById('orderSent');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'orderSent';
+    card.appendChild(panel);
+  }
+  panel.innerHTML =
+    '<div class="os-ic">📲</div><h4>Almost done!</h4>' +
+    '<p>Your order is ready in WhatsApp. Please press <b>Send</b> there so we receive it. We will call or message you to confirm delivery and payment.</p>' +
+    '<div class="os-b"><a class="os-wa" target="_blank" rel="noopener">Open WhatsApp again</a>' +
+    '<button type="button" class="os-done">I\'ve sent it, clear my cart</button>' +
+    '<button type="button" class="os-edit">Edit my order</button></div>';
+  panel.querySelector('.os-wa').href = url;
+  panel.querySelector('.os-done').onclick = () => {
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+    hideOrderSentPanel();
+    closeModalDirect('checkoutModal');
+    clearCartAfterOrder();
+  };
+  panel.querySelector('.os-edit').onclick = () => {
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+    hideOrderSentPanel();
+  };
+  if (!panel.dataset.open) [...card.children].forEach(el => { if (el !== panel) { el.dataset.osDisp = el.style.display; el.style.display = 'none'; } });
+  panel.dataset.open = '1';
+  panel.style.display = 'block';
+  document.getElementById('checkoutModal').classList.add('active');
+}
+function hideOrderSentPanel() {
+  const card = document.querySelector('#checkoutModal .modal-card');
+  const panel = document.getElementById('orderSent');
+  if (!card || !panel) return;
+  if (!panel.dataset.open) return;
+  panel.style.display = 'none';
+  delete panel.dataset.open;
+  [...card.children].forEach(el => { if (el !== panel) el.style.display = el.dataset.osDisp || ''; });
+}
+// Opening the checkout again always starts on the normal form
+const _openCheckoutModal = openCheckoutModal;
+openCheckoutModal = function () { hideOrderSentPanel(); _openCheckoutModal(); };
+// Came back after WhatsApp opened in this same tab: show the reminder again
+function resumePendingOrder() {
+  let url = null;
+  try { url = sessionStorage.getItem(PENDING_KEY); } catch (e) {}
+  if (url && Object.keys(cart).length) showOrderSentPanel(url);
 }
 
 // ---------- START: restore the saved cart on every page ----------
-function startCart() { loadCartFromStorage(); renderEverything(); }
+function startCart() { loadCartFromStorage(); renderEverything(); resumePendingOrder(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startCart); else startCart();
 // back/forward button and other tabs: pick up the latest cart
-window.addEventListener('pageshow', e => { if (e.persisted) { loadCartFromStorage(); renderEverything(); } });
+window.addEventListener('pageshow', e => { if (e.persisted) { loadCartFromStorage(); renderEverything(); resumePendingOrder(); } });
 window.addEventListener('storage', e => { if (e.key === CART_STORAGE_KEY) { loadCartFromStorage(); renderEverything(); } });
